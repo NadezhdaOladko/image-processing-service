@@ -38,3 +38,8 @@ processed/
 # OS files
 .DS_Store
 Thumbs.db
+
+# celery beat schedule
+celerybeat-schedule
+celerybeat-schedule-shm
+celerybeat-schedule-wal

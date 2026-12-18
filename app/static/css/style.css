@@ -152,3 +152,49 @@ button:disabled {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+.newsletter {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e8ebf1;
+}
+
+.newsletter h2 {
+    font-size: 18px;
+    color: #202938;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.newsletter > p {
+    font-size: 14px;
+    color: #7b8494;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.newsletter-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.newsletter-buttons button {
+    width: auto;
+    flex: 1;
+    padding: 12px 8px;
+    font-size: 13px;
+}
+
+#newsletter-status {
+    margin-top: 14px;
+    font-size: 13px;
+    color: #667085;
+    line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+    .newsletter-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
