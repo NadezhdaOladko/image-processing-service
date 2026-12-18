@@ -22,12 +22,19 @@ def index():
 @images_bp.route('/blur', methods=['POST'])
 def blur_images():
     uploaded_files = request.files.getlist('images')
+    recipient = request.form.get('email', '').strip()
 
     if not uploaded_files:
         return jsonify({'error': 'No images provided'}), 400
 
+    if not recipient:
+        return jsonify({'error': 'Email is required'}), 400
+
     task_group = group(
-        blur_image_task.s(save_uploaded_image(file))
+        blur_image_task.s(
+            save_uploaded_image(file),
+            recipient
+        )
         for file in uploaded_files
     )
 

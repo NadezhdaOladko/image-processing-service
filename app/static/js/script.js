@@ -4,6 +4,10 @@ const fileList = document.getElementById('file-list');
 const statusBlock = document.getElementById('status');
 const submitButton = document.getElementById('submit-button');
 let previewUrls = [];
+const emailInput = document.getElementById('email');
+const subscribeButton = document.getElementById('subscribe-button');
+const unsubscribeButton = document.getElementById('unsubscribe-button');
+const newsletterStatus = document.getElementById('newsletter-status');
 
 fileInput.addEventListener('change', () => {
     previewUrls.forEach(url => URL.revokeObjectURL(url));
@@ -67,6 +71,8 @@ form.addEventListener('submit', async (event) => {
         formData.append('images', file);
     });
 
+    formData.append('email', document.getElementById('email').value);
+
     submitButton.disabled = true;
     statusBlock.textContent = 'Отправка изображений...';
 
@@ -124,5 +130,50 @@ async function checkProcessingStatus(groupId) {
             statusBlock.textContent = error.message;
             break;
         }
+    }
+}
+
+subscribeButton.addEventListener('click', () => {
+    manageSubscription('/subscribe', 'Подписка оформлена!');
+});
+
+unsubscribeButton.addEventListener('click', () => {
+    manageSubscription('/unsubscribe', 'Вы отписались от рассылки.');
+});
+
+
+async function manageSubscription(url, successMessage) {
+    if (!emailInput.value || !emailInput.checkValidity()) {
+        emailInput.reportValidity();
+        return;
+    }
+
+    subscribeButton.disabled = true;
+    unsubscribeButton.disabled = true;
+    newsletterStatus.textContent = 'Отправка запроса...';
+
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: new URLSearchParams({
+                email: emailInput.value
+            })
+        });
+
+        if (!response.ok) {
+            const data = await response.json();
+            throw new Error(data.error || 'Не удалось выполнить запрос.');
+        }
+
+        newsletterStatus.textContent = successMessage;
+
+    } catch (error) {
+        newsletterStatus.textContent = error.message;
+    } finally {
+        subscribeButton.disabled = false;
+        unsubscribeButton.disabled = false;
     }
 }

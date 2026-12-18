@@ -40,6 +40,7 @@
                     id="email"
                     name="email"
                     placeholder="example@mail.com"
+                    required
                 >
             </div>
 
@@ -50,6 +51,23 @@
         </form>
 
         <div id="status" aria-live="polite"></div>
+
+        <section class="newsletter">
+            <h2>Рассылка</h2>
+            <p>Получайте еженедельные новости о нашем сервисе.</p>
+
+            <div class="newsletter-buttons">
+                <button type="button" id="subscribe-button">
+                    Подписаться на рассылку
+                </button>
+
+                <button type="button" id="unsubscribe-button">
+                    отписаться от рассылки
+                </button>
+            </div>
+
+            <div id="newsletter-status" aria-live="polite"></div>
+        </section>
 
     </main>
 
