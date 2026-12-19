@@ -12,12 +12,12 @@ def create_app(test_config: dict | None = None) -> Flask:
     if test_config is not None:
         app.config.update(test_config)
 
+    app.teardown_appcontext(close_db)
+
     app.register_blueprint(images_bp)
     app.register_blueprint(subscriptions_bp)
 
     with app.app_context():
         init_db()
-
-    app.teardown_appcontext(close_db)
 
     return app

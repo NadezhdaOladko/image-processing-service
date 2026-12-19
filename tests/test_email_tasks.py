@@ -1,4 +1,3 @@
-
 from unittest.mock import patch
 
 from app.tasks.email_tasks import send_processed_image_email

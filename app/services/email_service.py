@@ -19,6 +19,8 @@ def send_email(
     body: str,
     attachments: list[str] | None = None,
 ) -> None:
+    """Send an email with optional file attachments."""
+
     message = EmailMessage()
     message['Subject'] = subject
     message['From'] = MAIL_DEFAULT_SENDER

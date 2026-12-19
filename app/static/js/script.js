@@ -71,7 +71,7 @@ form.addEventListener('submit', async (event) => {
         formData.append('images', file);
     });
 
-    formData.append('email', document.getElementById('email').value);
+    formData.append('email', emailInput.value.trim());
 
     submitButton.disabled = true;
     statusBlock.textContent = 'Отправка изображений...';
@@ -159,7 +159,7 @@ async function manageSubscription(url, successMessage) {
                 'Content-Type': 'application/x-www-form-urlencoded'
             },
             body: new URLSearchParams({
-                email: emailInput.value
+                email: emailInput.value.trim()
             })
         });
 

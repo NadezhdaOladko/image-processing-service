@@ -10,7 +10,7 @@ def app(tmp_path, monkeypatch):
 
     app = create_app({
         'TESTING': True,
-        'UPLOAD_FOLDER': str(tmp_path / 'uploads'),
+        'DATABASE': str(tmp_path / 'subscribers.db'),
     })
 
     yield app

@@ -1,8 +1,9 @@
 from flask import (
     Blueprint,
-    request,
+    current_app,
     jsonify,
-    render_template
+    render_template,
+    request,
 )
 from celery import group
 
@@ -30,11 +31,19 @@ def blur_images():
     if not recipient:
         return jsonify({'error': 'Email is required'}), 400
 
+    allowed_extensions = current_app.config['ALLOWED_EXTENSIONS']
+
+    for file in uploaded_files:
+        if not file.filename:
+            return jsonify({'error': 'One or more files have no filename'}), 400
+
+        extension = file.filename.rsplit('.', 1)[-1].lower()
+
+        if '.' not in file.filename or extension not in allowed_extensions:
+            return jsonify({'error': 'Unsupported file format'}), 400
+
     task_group = group(
-        blur_image_task.s(
-            save_uploaded_image(file),
-            recipient
-        )
+        blur_image_task.s(save_uploaded_image(file), recipient)
         for file in uploaded_files
     )
 
