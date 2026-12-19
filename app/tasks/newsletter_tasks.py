@@ -6,6 +6,8 @@ from app.services.email_service import send_email
 
 @celery.task
 def send_weekly_newsletter() -> None:
+    """Send a weekly newsletter to all registered subscribers."""
+
     app = create_app()
 
     with app.app_context():

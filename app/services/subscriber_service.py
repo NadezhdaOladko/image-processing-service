@@ -2,6 +2,8 @@ from app.database import get_db
 
 
 def add_subscriber(email: str) -> None:
+    """Add a new email subscriber."""
+
     db = get_db()
 
     with db:
@@ -9,6 +11,8 @@ def add_subscriber(email: str) -> None:
 
 
 def delete_subscriber(email: str) -> int:
+    """Remove a subscriber and return the number of deleted rows."""
+
     db = get_db()
 
     with db:
@@ -18,6 +22,8 @@ def delete_subscriber(email: str) -> int:
 
 
 def get_subscribers() -> list[str]:
+    """Return a list of subscriber email addresses."""
+
     db = get_db()
     cursor = db.execute('SELECT email FROM subscribers')
 
